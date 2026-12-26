@@ -1,0 +1,8 @@
+{
+  "name": "portmoorowie",
+  "private": true,
+  "scripts": {
+    "dev": "node ../mdy-docs/bin/mdy.js dev .",
+    "build": "node ../mdy-docs/bin/mdy.js build ."
+  }
+}

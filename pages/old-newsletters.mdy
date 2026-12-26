@@ -1,0 +1,7 @@
++++
+title: Old Newsletters
+hero: /media/pages/old-newsletters/P1030424.jpg
++++
+{{ $.render({ path: "components/newsletters.mdy" }, { years: $.findOne({ path: "data/newsletters.yaml" }).years.slice(2) }) }}
+
+[[ Latest newsletters | /newsletters/ ]]

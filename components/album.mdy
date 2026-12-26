@@ -1,0 +1,19 @@
+# A whole album page. Takes: slug
+% const album = $.findOne({ path: "data/gallery.yaml" }).albums.find((a) => a.slug === req.slug)
+{{ $.render({ path: "components/breadcrumb.mdy" }, { title: album.title }) }}
+
+{{ $.render({ path: "components/photos.mdy" }, { slug: album.slug }) }}
+
+% if (album.videos) {
+== Videos
+
+These short clips were made with AI from the historic photos.
+
+# #t=0.1 is so that phones show the first frame before it plays
+< div class="videos"
+  % for (const video of album.videos) {
+  < figure
+    <video src="/media/galleries/{{ album.slug }}/videos/{{ video.file }}#t=0.1" controls playsinline preload="metadata" aria-label="{{ video.caption }}"
+    <figcaption>{{ video.caption }}
+  % }
+% }
