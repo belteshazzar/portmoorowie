@@ -5,11 +5,16 @@ The [Port Moorowie](https://portmoorowie.org.au) web site, as an
 
 ```sh
 npm run dev      # http://localhost:4321, reloads on save
-npm run build    # writes dist/, ready to deploy at the top level of the domain
+npm run build    # writes dist/, which works on any web host
+npm run deploy   # builds, then publishes to GitHub Pages
 ```
 
 Both use [mdy-docs](https://github.com/mdy-docs/mdy-docs) from a checkout beside
 this one, at `../mdy-docs`, with its own `npm install` done.
+
+The site is at <https://belteshazzar.github.io/portmoorowie/>. `npm run deploy`
+puts what is in this folder there, by way of the `gh-pages` branch; pushing to
+`main` does not.
 
 | To change               | Edit                                             |
 | ----------------------- | ------------------------------------------------ |

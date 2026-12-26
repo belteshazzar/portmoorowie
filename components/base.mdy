@@ -1,13 +1,23 @@
 # The shell around every page: head, header, hero photo and footer.
-# A link to a photo or PDF is written data-file and becomes an href here, because
-# MDY lower-cases the href of every link within the site and those names have
-# capitals in them.
+# Two things happen to links here:
+# - A link to a photo or PDF is written data-file and becomes an href, because
+#   MDY lower-cases the href of every link within the site and those names have
+#   capitals in them.
+# - Addresses that start with / are made relative to the page, so that the site
+#   works in a folder (github.io/portmoorowie/) as well as on its own domain.
 %% transform((tree) => {
+  const up = "../".repeat(req.url.split("/").length - 2) || "./"
   visit(tree, "element", (node) => {
     const props = node.properties
     if (props.dataFile) {
       props.href = props.dataFile
       delete props.dataFile
+    }
+    for (const key of ["href", "src"]) {
+      const value = props[key]
+      if (typeof value === "string" && value.startsWith("/") && !value.startsWith("//")) {
+        props[key] = up + value.slice(1)
+      }
     }
   })
 })
